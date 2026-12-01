@@ -1,0 +1,210 @@
+/* Three image-led hero slides, with readable copy and accessible controls. */
+.enova-hero-area { background: var(--cream); border-bottom: 1px solid var(--line); }
+.enova-hero-area > .enova-hero-container { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+.enova-hero-area .icon { width: 18px; height: 18px; color: var(--brand); }
+.enova-hero-area p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.enova-hero-area strong { color: var(--ink); font-weight: 600; }
+.enova-hero-slider { position: relative; isolation: isolate; height: 640px; overflow: hidden; background: var(--navy); color: #fff; touch-action: pan-y; }
+.enova-hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 700ms ease, visibility 0s 700ms; }
+.enova-hero-slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; transition-delay: 0s; }
+.enova-hero-slide-image { will-change: transform; }
+.enova-hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,18,16,.86) 0%, rgba(17,18,16,.72) 30%, rgba(17,18,16,.24) 66%, rgba(17,18,16,.08)), linear-gradient(0deg, rgba(17,18,16,.36), transparent 40%); }
+.enova-hero-slide-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+#enova-hero-slide-2 .enova-hero-slide-image { object-position: center 48%; }
+#enova-hero-slide-3 .enova-hero-slide-image { object-position: center 46%; }
+.enova-hero-slide-inner { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; padding-block: 54px 116px; }
+.enova-hero-slide-copy { max-width: 660px; }
+.enova-hero-slide-kicker { display: flex; align-items: center; gap: 13px; margin-bottom: 28px; color: #f7f7f4; font-size: 10px; font-weight: 600; letter-spacing: .19em; text-transform: uppercase; line-height: 1.5; }
+.enova-hero-slide-kicker::before { content: ''; width: 32px; height: 3px; flex: 0 0 auto; background: var(--brand); }
+.enova-hero-slide-title { font-size: clamp(58px, 5.8vw, 82px); font-weight: 700; line-height: 1.02; letter-spacing: -.022em; color: #fff; }
+.enova-hero-slide-title span { color: var(--brand-light); }
+.enova-hero-slide-description { max-width: 460px; margin-top: 26px; color: #f0f0ed; font-size: 15px; line-height: 1.8; }
+.enova-hero-slide-copy > .button { margin-top: 29px; min-height: 52px; padding: 15px 24px; }
+.enova-hero-slide-note { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: #f0f0ed; font-size: 10px; line-height: 1.6; }
+.enova-hero-slide-note .icon { width: 15px; height: 15px; }
+.enova-hero-controls { position: absolute; z-index: 3; inset: auto 0 27px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.enova-hero-pagination, .enova-hero-dots, .enova-hero-navigation, .enova-hero-arrows { display: flex; align-items: center; }
+.enova-hero-pagination { gap: 20px; }
+.enova-hero-counter { color: #f0f0ed; display: flex; align-items: baseline; gap: 4px; white-space: nowrap; line-height: 1; }
+.enova-hero-counter strong { font-size: 20px; color: #fff; font-weight: 600; }
+.enova-hero-counter > span { font-size: 11px; letter-spacing: .05em; }
+.enova-hero-dots { gap: 4px; }
+.enova-hero-dot { display: grid; place-items: center; width: 42px; height: 44px; padding: 0; border: 0; background: transparent; }
+.enova-hero-dot > span { display: block; height: 3px; width: 100%; background: rgba(255,255,255,.42); transition: background 250ms ease, transform 250ms ease; }
+.enova-hero-dot[aria-pressed="true"] > span { background: var(--brand); }
+.enova-hero-dot:hover > span { background: #fff; transform: scaleY(1.5); }
+.enova-hero-dot[aria-pressed="true"]:hover > span { background: var(--brand); }
+.enova-hero-navigation { gap: 32px; }
+.enova-hero-discover { display: flex; align-items: center; gap: 18px; color: #fff; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .13em; }
+.enova-hero-discover > span { font-size: 24px; font-weight: 400; line-height: 1; transition: transform 250ms ease; }
+.enova-hero-discover:hover > span { transform: translateY(4px); }
+.enova-hero-arrows { gap: 8px; }
+.enova-hero-control { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.48); color: #fff; background: rgba(17,18,16,.24); transition: background 250ms ease, border-color 250ms ease; }
+.enova-hero-control:hover { background: var(--brand); border-color: var(--brand); }
+.enova-hero-control svg { width: 20px; height: 20px; }
+.enova-hero-play-icon, .enova-hero-playback[aria-pressed="true"] .enova-hero-pause-icon { display: none; }
+.enova-hero-playback[aria-pressed="true"] .enova-hero-play-icon { display: block; }
+.enova-hero-slider :focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .enova-hero-slide.is-active .enova-hero-slide-image { animation: enova-hero-image-enter 7s cubic-bezier(.22,1,.36,1) both; }
+  .enova-hero-slide.is-active .enova-hero-slide-copy > * { animation: enova-hero-copy-enter 900ms cubic-bezier(.22,1,.36,1) both; }
+  .enova-hero-slide.is-active .enova-hero-slide-title { animation-delay: 100ms; }
+  .enova-hero-slide.is-active .enova-hero-slide-description { animation-delay: 190ms; }
+  .enova-hero-slide.is-active .enova-hero-slide-copy > .button { animation-delay: 280ms; }
+  .enova-hero-slide.is-active .enova-hero-slide-note { animation-delay: 370ms; }
+  @keyframes enova-hero-image-enter { from { transform: scale(1.045); } to { transform: scale(1); } }
+  @keyframes enova-hero-copy-enter { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (min-width: 1600px) { .enova-hero-slider { height: 720px; } .enova-hero-slide-title { font-size: 88px; } }
+@media (max-width: 1000px) {
+  .enova-hero-slider { height: 620px; }
+  .enova-hero-slide-title { font-size: 68px; }
+  .enova-hero-slide-description { max-width: 430px; font-size: 14px; }
+  .enova-hero-slide-copy { max-width: 590px; }
+}
+@media (max-width: 760px) {
+  .enova-hero-area > .enova-hero-container { min-height: 43px; gap: 9px; }
+  .enova-hero-area p { font-size: 10px; }
+  .enova-hero-area .icon { width: 16px; height: 16px; }
+  .enova-hero-slider { height: 630px; }
+  .enova-hero-slide::after { background: linear-gradient(90deg, rgba(17,18,16,.85), rgba(17,18,16,.63) 65%, rgba(17,18,16,.35)), linear-gradient(0deg,rgba(17,18,16,.3),transparent 55%); }
+  .enova-hero-slide-inner { padding-block: 48px 112px; }
+  .enova-hero-slide-copy { max-width: 540px; }
+  .enova-hero-slide-kicker { font-size: 9px; letter-spacing: .15em; gap: 10px; margin-bottom: 24px; }
+  .enova-hero-slide-kicker::before { width: 25px; }
+  .enova-hero-slide-title { font-size: clamp(39px,10.7vw,62px); line-height: 1.05; }
+  .enova-hero-slide-description { max-width: 370px; font-size: 13px; margin-top: 25px; line-height: 1.85; }
+  .enova-hero-slide-copy > .button { margin-top: 26px; min-height: 49px; font-size: 12px; padding: 13px 19px; gap: 20px; }
+  .enova-hero-slide-note { font-size: 9px; gap: 8px; margin-top: 17px; }
+  .enova-hero-controls { bottom: 23px; gap: 12px; }
+  .enova-hero-pagination { gap: 13px; }
+  .enova-hero-counter strong { font-size: 18px; }
+  .enova-hero-counter > span { font-size: 9px; }
+  .enova-hero-dot { width: 29px; }
+  .enova-hero-dots { gap: 4px; }
+  .enova-hero-navigation { gap: 0; }
+  .enova-hero-discover { display: none; }
+  .enova-hero-arrows { gap: 6px; }
+}
+@media (max-width: 390px) {
+  .enova-hero-slider { height: 610px; }
+  .enova-hero-slide-title { font-size: 38px; }
+  .enova-hero-slide-kicker { font-size: 8px; }
+  .enova-hero-slide-description { font-size: 12px; }
+  .enova-hero-pagination { gap: 9px; }
+  .enova-hero-dot { width: 25px; }
+  .enova-hero-arrows { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .enova-hero-slide { transition: none; } }
+@media print {
+  .enova-hero-controls { display: none !important; }
+  .enova-hero-slider { height: 560px; print-color-adjust: exact; }
+}
+
+/* Hero 1 uses the identical typography and controls as Hero 2 and Hero 3.
+   Its photograph already has a dark left section, so no extra overlay is needed. */
+#enova-hero-slide-1::after {
+  background: linear-gradient(90deg, rgba(17,18,16,.74) 0%, rgba(17,18,16,.56) 30%, rgba(17,18,16,.22) 62%, rgba(17,18,16,.05) 86%), linear-gradient(0deg, rgba(17,18,16,.18), transparent 45%);
+}
+#enova-hero-slide-1 .enova-hero-slide-image { object-position: center center; }
+@media (max-width: 760px) {
+  #enova-hero-slide-1 .enova-hero-slide-image { object-position: 38% center; }
+}
+
+/* Hero 3 refined to match the same premium hero language more closely. */
+#enova-hero-slide-3 .enova-hero-slide-image { object-position: center 52%; }
+#enova-hero-slide-3::after { background: linear-gradient(90deg, rgba(17,18,16,.86) 0%, rgba(17,18,16,.72) 30%, rgba(17,18,16,.24) 66%, rgba(17,18,16,.08)), linear-gradient(0deg, rgba(17,18,16,.36), transparent 40%); }
+
+
+/* Hero 1 final correction: calmer sentence-case title and tighter layout. */
+#enova-hero-slide-1::after {
+  background: linear-gradient(90deg, rgba(17,18,16,.74) 0%, rgba(17,18,16,.56) 30%, rgba(17,18,16,.22) 62%, rgba(17,18,16,.05) 86%), linear-gradient(0deg, rgba(17,18,16,.18), transparent 45%);
+}
+#enova-hero-slide-1 .enova-hero-slide-image { object-position: center center; }
+#enova-hero-slide-1 .enova-hero-slide-copy {
+  max-width: 470px;
+}
+#enova-hero-slide-1 .enova-hero-slide-kicker {
+  margin-bottom: 18px;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+#enova-hero-slide-1 .enova-hero-slide-title {
+  max-width: 440px;
+  font-size: clamp(44px, 4.5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-transform: none;
+}
+#enova-hero-slide-1 .enova-hero-slide-title span {
+  color: var(--brand-light);
+}
+#enova-hero-slide-1 .enova-hero-slide-description {
+  max-width: 400px;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+#enova-hero-slide-1 .enova-hero-slide-copy > .button {
+  margin-top: 24px;
+}
+#enova-hero-slide-1 .enova-hero-slide-note {
+  margin-top: 16px;
+  font-size: 11px;
+}
+@media (max-width: 1000px) {
+  #enova-hero-slide-1 .enova-hero-slide-copy { max-width: 430px; }
+  #enova-hero-slide-1 .enova-hero-slide-title {
+    max-width: 410px;
+    font-size: clamp(40px, 5vw, 56px);
+  }
+  #enova-hero-slide-1 .enova-hero-slide-description { max-width: 360px; }
+}
+@media (max-width: 760px) {
+  #enova-hero-slide-1 .enova-hero-slide-image { object-position: 38% center; }
+  #enova-hero-slide-1 .enova-hero-slide-copy { max-width: 320px; }
+  #enova-hero-slide-1 .enova-hero-slide-kicker {
+    font-size: 8px;
+    margin-bottom: 14px;
+  }
+  #enova-hero-slide-1 .enova-hero-slide-title {
+    max-width: 300px;
+    font-size: clamp(32px, 8.3vw, 42px);
+    line-height: 1.05;
+  }
+  #enova-hero-slide-1 .enova-hero-slide-description {
+    max-width: 285px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  #enova-hero-slide-1 .enova-hero-slide-note {
+    font-size: 9px;
+  }
+}
+@media (max-width: 390px) {
+  #enova-hero-slide-1 .enova-hero-slide-copy { max-width: 280px; }
+  #enova-hero-slide-1 .enova-hero-slide-title {
+    max-width: 265px;
+    font-size: 30px;
+  }
+  #enova-hero-slide-1 .enova-hero-slide-description { max-width: 250px; }
+}
+
+/* ENOVA palette and original responsive images; reference layout and gradients unchanged. */
+.enova-hero-slider { --brand:var(--yellow); --brand-light:var(--yellow); --navy:#111210; }
+.enova-hero-container {width:min(1240px,calc(100% - 104px));margin-inline:auto;}
+.enova-hero-slide picture {position:absolute;inset:0;display:block;}
+.enova-hero-slide-title {overflow-wrap:normal;}
+.enova-hero-slide-copy > .button {background:var(--yellow);border-color:var(--yellow);color:var(--black);border-radius:0;font-size:13px;font-weight:600;line-height:1.5;gap:24px;letter-spacing:normal;}
+.enova-hero-slide-copy > .button:hover {background:#fff;border-color:#fff;}
+.enova-hero-control:hover {color:var(--black);}
+.enova-hero-slide-note .icon {flex:none;}
+@media(max-width:1100px){.enova-hero-container{width:calc(100% - 64px);}}
+@media(max-width:760px){.enova-hero-container{width:calc(100% - 40px);}.enova-hero-slide-copy > .button{font-size:12px;gap:20px;}.enova-hero-slide .enova-hero-slide-image{object-position:center center;}#enova-hero-slide-1 .enova-hero-slide-image{object-position:center center;}}
+@media(max-width:390px){.enova-hero-container{width:calc(100% - 32px);}}
+/* Longer ENOVA headlines fit within the reference's fixed-height slides. */
+#enova-hero-slide-2 .enova-hero-slide-title {font-size:clamp(44px,4.5vw,64px);}
+@media(max-width:1000px){#enova-hero-slide-2 .enova-hero-slide-title{font-size:clamp(40px,5vw,56px);}}
+@media(max-width:760px){#enova-hero-slide-2 .enova-hero-slide-title{font-size:clamp(32px,8.3vw,42px);}}
+@media(max-width:390px){#enova-hero-slide-2 .enova-hero-slide-title{font-size:30px;}}

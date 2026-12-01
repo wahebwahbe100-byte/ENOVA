@@ -1,0 +1,25 @@
+ENOVA BAU GmbH – Website v24
+
+VORSCHAU UND UPLOAD
+ZIP entpacken und index.html öffnen. Für die Veröffentlichung alle sieben HTML-Dateien, konfiguration.js und den vollständigen Ordner assets in dasselbe Webverzeichnis hochladen. Ein Build, npm oder eine Datenbank ist nicht erforderlich. Alle Bilder, Schriften und Skripte werden lokal ausgeliefert.
+
+NEU IN v24
+- Hero über die gesamte Breite: vollständige Motive, weiche Hintergrundfüllung und lesbare Textüberlagerung. Auf kleinen Displays bleibt das ganze Motiv erkennbar.
+- Bildwechsel alle vier Sekunden, Pause, vorheriges/nächstes Motiv und Wischgesten. Bei reduzierter Bewegung kein automatischer Start. Tastaturfokus oder manuelle Navigation stoppt den Wechsel.
+- Projekt-Einstieg auf der Startseite: Neubau, Sanierung und Innenausbau mit passender Vorauswahl im Kontaktformular.
+- Vergrößerbare Fassadenbilder und verbesserte Projektgalerie.
+- Einheitliche Seitenköpfe, Navigation, Bildgrößen und Abstände.
+- Anfrageentwurf zur direkten Prüfung, danach als Textdatei speicherbar.
+- Kleinere responsive Bildvarianten. Originalbilder sind im Paket enthalten.
+
+VOR DER VERÖFFENTLICHUNG ERGÄNZEN
+Die Ausgangsdatei enthält keine offiziellen Unternehmensdaten. E-Mail, Telefon, Anschrift, Geschäftsführung, Handelsregister, Umsatzsteuer-ID (falls vorhanden) und Hosting in konfiguration.js eintragen. Angaben in Impressum und Datenschutzhinweisen vervollständigen und vom Betreiber prüfen lassen.
+
+KONTAKTFORMULAR
+Das Formular erstellt einen lokalen Entwurf. Es sendet keine Nachricht an einen Server. Nach Eintrag einer gültigen Firmen-E-Mail in konfiguration.js wird zusätzlich der Link zum E-Mail-Programm aktiviert. Der Besucher prüft und versendet die Nachricht dort selbst. Ohne Kontaktadresse steht nur die Textdatei zur Verfügung. Ein automatischer Versand benötigt eine separat eingerichtete Formularanbindung.
+
+BILDNACHWEISE
+Logo, Projektbilder und Bildnachweise stammen aus dem bereitgestellten Paket. Die Hero-Motive und Fahrzeugansichten sind Visualisierungen und entsprechend gekennzeichnet. Die Projektfotos und der bestehende Instagram-Nachweis wurden beibehalten. Verwendbare Rechte an den Inhalten sind vom Betreiber sicherzustellen.
+
+PRÜFUNG
+Sieben Seiten bei 320, 390, 768, 1024 und 1440 Pixeln auf horizontales Überlaufen geprüft. Navigation, Projektvorauswahl, Anfrageentwurf sowie Galerie-Filter und Bildwechsel im Browser geprüft. Interne Dateiverweise und Sprungmarken geprüft. Kein Live-Versand und keine Veröffentlichung durchgeführt.

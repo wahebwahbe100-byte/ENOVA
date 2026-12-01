@@ -1,0 +1,40 @@
+/* EuroBud process layout, scoped to ENOVA BAU and its palette. */
+.enova-process { background:var(--soft); padding:70px 0 76px; }
+.enova-process .process-container { width:min(1240px,calc(100% - 104px)); margin-inline:auto; }
+.enova-process .section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:34px; }
+.enova-process .eyebrow { display:block; font-size:11px; font-weight:600; letter-spacing:.18em; line-height:1.5; color:#806900; margin-bottom:13px; }
+.enova-process .eyebrow::before { display:none; }
+.enova-process h2,.enova-process h3 { font-weight:700; line-height:1.06; letter-spacing:-.025em; color:var(--black); overflow-wrap:normal; }
+.enova-process h2 { font-size:37px; }
+.enova-process .process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:45px; }
+.enova-process .step-top { display:flex; align-items:center; gap:21px; margin-bottom:19px; }
+.enova-process .step-top span { border:1px solid #a68b00; color:#806900; border-radius:50%; display:grid; place-items:center; width:53px; height:53px; flex:0 0 auto; font-size:23px; font-weight:600; background:transparent; }
+.enova-process .step-top i { height:1px; display:block; flex:1; background:#d5c46e; }
+.enova-process .process-step h3 { font-size:24px; margin-bottom:10px; }
+.enova-process .process-step>p { font-size:13px; line-height:1.75; max-width:300px; color:var(--gray); }
+.enova-process .process-step:last-child .step-top i { background:var(--line); }
+@media(max-width:1100px) { .enova-process .process-container { width:calc(100% - 64px); } }
+@media(max-width:900px) { .enova-process .process-grid { gap:30px; } .enova-process h2 { font-size:34px; } }
+@media(max-width:760px) {
+  .enova-process { padding:50px 0; }
+  .enova-process .process-container { width:calc(100% - 40px); }
+  .enova-process .section-heading { display:block; }
+  .enova-process h2 { font-size:32px; }
+  .enova-process .process-grid { grid-template-columns:1fr; gap:27px; }
+  .enova-process .process-step { position:relative; padding-left:74px; min-height:75px; }
+  .enova-process .step-top { position:absolute; top:1px; left:0; margin:0; }
+  .enova-process .step-top span { width:48px; height:48px; font-size:22px; }
+  .enova-process .step-top i { position:absolute; top:59px; left:24px; height:49px; width:1px; background:#d5c46e; }
+  .enova-process .process-step:last-child .step-top i { display:none; }
+  .enova-process .process-step h3 { font-size:25px; margin-top:3px; margin-bottom:9px; }
+  .enova-process .process-step>p { font-size:12px; max-width:400px; }
+  .enova-process .desktop-br { display:none; }
+}
+@media(max-width:390px) { .enova-process .process-container { width:calc(100% - 32px); } }
+@media(prefers-reduced-motion:no-preference) {
+  html.process-motion-ready .enova-process .motion-item { opacity:0; transform:translate3d(0,34px,0); transition-property:opacity,transform; transition-duration:1050ms,1100ms; transition-timing-function:cubic-bezier(.22,1,.36,1); transition-delay:var(--motion-delay,0ms); }
+  html.process-motion-ready .enova-process .process-step.motion-item { transition-duration:1400ms,1500ms; }
+  html.process-motion-ready .enova-process .motion-item.motion-visible { opacity:1; transform:translate3d(0,0,0); }
+  @media(max-width:760px) { html.process-motion-ready .enova-process .motion-item { transform:translate3d(0,24px,0); } html.process-motion-ready .enova-process .motion-item.motion-visible { transform:translate3d(0,0,0); } }
+}
+@media print { .enova-process .motion-item { opacity:1!important; transform:none!important; transition:none!important; } }
